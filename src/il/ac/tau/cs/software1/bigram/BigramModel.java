@@ -94,9 +94,10 @@ public class BigramModel {
                 finalVocabulary[counter] = words[i];
                 counter++;
             }
+            finalVocabulary = Arrays.copyOf(finalVocabulary, counter);
         }
 
-        return words;
+        return finalVocabulary;
     }
 
     /*
