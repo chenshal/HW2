@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class BigramModel {
@@ -79,8 +80,12 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        String [] words = fileName.trim().split("\\s+");
+        for (int i = 0; i < words.length; i++) {
+            words[i] = normalizeWord(words[i]);
+        }
+        
+        return words;
     }
 
     /*
