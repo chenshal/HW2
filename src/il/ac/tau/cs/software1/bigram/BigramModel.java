@@ -79,12 +79,23 @@ public class BigramModel {
      * @post: mVocabulary = prev(mVocabulary)
      * @post: mBigramCounts = prev(mBigramCounts)
      */
+
+    public boolean isinVocabulary(String word, String[] mVocabulary, int size) {
+        return findIndex(mVocabulary, word) != ELEMENT_NOT_FOUND;
+    }
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
+        String [] finalVocabulary = new String[14500];
+        int counter = 0;
         String [] words = fileName.trim().split("\\s+");
         for (int i = 0; i < words.length; i++) {
             words[i] = normalizeWord(words[i]);
+            if (!isinVocabulary(words[i], finalVocabulary, counter))
+            {
+                finalVocabulary[counter] = words[i];
+                counter++;
+            }
         }
-        
+
         return words;
     }
 
