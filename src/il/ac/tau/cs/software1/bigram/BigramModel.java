@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -84,21 +87,28 @@ public class BigramModel {
         return findIndex(mVocabulary, word) != ELEMENT_NOT_FOUND;
     }
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        String [] finalVocabulary = new String[14500];
+        File fromFile = new File(fileName);
+        BufferedReader reader = new BufferedReader(new FileReader(fromFile));
+        String [] finalVocabulary = new String[MAX_VOCABULARY_SIZE];
         int counter = 0;
-        String [] words = fileName.trim().split("\\s+");
-        for (int i = 0; i < words.length; i++) {
-            words[i] = normalizeWord(words[i]);
-            if (!isinVocabulary(words[i], finalVocabulary, counter))
-            {
-                finalVocabulary[counter] = words[i];
-                counter++;
+        String line = "";
+        while ((line = reader.readLine())!=null && counter < MAX_VOCABULARY_SIZE)
+        {
+            String [] words = line.trim().split("\\s+");
+            for (int i = 0; i < words.length; i++) {
+                words[i] = normalizeWord(words[i]);
+                if (counter < MAX_VOCABULARY_SIZE &&words[i] != null && !isinVocabulary(words[i], finalVocabulary, counter))
+                {
+                    finalVocabulary[counter] = words[i];
+                    counter++;
+                }
             }
-            finalVocabulary = Arrays.copyOf(finalVocabulary, counter);
         }
-
+        reader.close();
+        finalVocabulary = Arrays.copyOf(finalVocabulary, counter);
         return finalVocabulary;
     }
+
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
