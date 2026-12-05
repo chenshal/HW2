@@ -23,8 +23,8 @@ public class NaiveInventory implements Inventory {
 				newArr[i] = mCollArr[i];
 			}
 			mCollArr = newArr;
-			newArr[storedItem] = collectible;
 		}
+		mCollArr[storedItem] = collectible;
 		storedItem++;
 	}
 
