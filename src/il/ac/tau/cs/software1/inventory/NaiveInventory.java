@@ -7,34 +7,44 @@ public class NaiveInventory implements Inventory {
 
 	private static final int INITIAL_CAPACITY = 100;
 
-	// TODO: add the fields:
-	//       - an array of Collectibles (it may be larger than the number of items actually stored)
-	//       - an int that counts how many items are actually stored
+	Collectible[] mCollArr; // the array of Collectibles that is stored in the field of this class
+	int storedItem;// the number of items stored in collArr (the number of Collectibles that have been added to the inventory)
 
 	public NaiveInventory() {
-		// TODO: implement
+		mCollArr = new Collectible[INITIAL_CAPACITY];
+		storedItem = 0;
 	}
 
 	@Override
 	public void collect(Collectible collectible) {
-		// TODO: implement
+		if (mCollArr.length == storedItem) {
+			Collectible [] newArr = new Collectible[mCollArr.length * 2];
+			for 
+			(int i = 0; i < mCollArr.length; i++) {
+				newArr[i] = mCollArr[i];
+			}
+			mCollArr = newArr;
+			newArr[storedItem+1] = collectible;
+			storedItem++;
+		}
 	}
 
 	@Override
 	public float getTotalWeight() {
-		// TODO: implement
-		return 0.f;
+		float weight = 0.f;
+		for (int i = 0; i < storedItem; i++) {
+			weight += mCollArr[i].getWeight();
+		}
+		return weight;
 	}
 
 	@Override
 	public int getCurrentCount() {
-		// TODO: implement
-		return 0;
+		return storedItem;
 	}
 
 	// Returns the array of Collectibles that is stored in the field of this class
 	public Collectible[] getCollArr() {
-		// TODO: implement
-		return null;
+		return mCollArr;
 	}
 }
