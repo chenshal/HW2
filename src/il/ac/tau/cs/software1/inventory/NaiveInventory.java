@@ -19,14 +19,13 @@ public class NaiveInventory implements Inventory {
 	public void collect(Collectible collectible) {
 		if (mCollArr.length == storedItem) {
 			Collectible [] newArr = new Collectible[mCollArr.length * 2];
-			for 
-			(int i = 0; i < mCollArr.length; i++) {
+			for (int i = 0; i < mCollArr.length; i++) {
 				newArr[i] = mCollArr[i];
 			}
 			mCollArr = newArr;
-			newArr[storedItem+1] = collectible;
-			storedItem++;
+			newArr[storedItem] = collectible;
 		}
+		storedItem++;
 	}
 
 	@Override
